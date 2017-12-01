@@ -50,9 +50,9 @@ To support this, we simply need to declare the ChEBI OWL file as an `owl:import`
 
 Creating terms by hand like we just did works fine, and relying on the reasoner for the classification will save us a lot of trouble and maintain correctness as our ontology grows. But since all the terms use the same logical pattern, it would be nice to keep this in one place; this will help make sure we always follow the pattern correctly when we create new concepts. We really only need to store the list of inputs (e.g. chemicals) in order to create all our exposure concepts. As we will see later, we may also want to manage separate sets of terms that follow other patterns. To do this with `dosdp-tools`, we need three main files: a **pattern template**, a spreadsheet of **pattern fillers**, and a **source ontology**.
 
-For our chemical exposures, getting the source ontology is easy: just download [chebi.owl](http://purl.obolibrary.org/obo/chebi.owl). *Note—it's about 450 MB.*
+For our chemical exposures, getting the **source ontology** is easy: just download [chebi.owl](http://purl.obolibrary.org/obo/chebi.owl). *Note—it's about 450 MB.*
 
-For our pattern fillers, we just need to make a tab-delimited file containing the chemical stressors for which we need exposure concepts. The file needs a column for the term IRI to be used for the generated class (*this column is always called `defined_class`*), and also a column for the chemical to reference (*choose a label according to your data model*). It should look like this:
+For our **pattern fillers spreadsheet**, we just need to make a tab-delimited file containing the chemical stressors for which we need exposure concepts. The file needs a column for the term IRI to be used for the generated class (*this column is always called `defined_class`*), and also a column for the chemical to reference (*choose a label according to your data model*). It should look like this:
 
 ```
 defined_class input
