@@ -32,7 +32,7 @@ Since the three concepts we've created all follow the same logical model, their 
 sarin        asbestos
 ```
 
-Based on this, an OWL reasoner can atomically tell us the relationships between our exposure concepts:
+Based on this, an OWL reasoner can automatically tell us the relationships between our exposure concepts:
 
 ```
         'exposure to chemical substance'
