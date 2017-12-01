@@ -61,4 +61,4 @@ EXPOSO:1      CHEBI:46661
 EXPOSO:1      CHEBI:59999
 ```
 
-The columns should be tab-separated—you can download a [correctly formatted file]() to follow along.
+The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along.
