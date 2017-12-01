@@ -4,6 +4,40 @@ To maximize reuse and facilitate data integration, we can build our exposure con
 
 `'exposure to X' EquivalentTo 'exposure event' and 'has input' some X`
 
-If we need an ontology class to represent 'exposure to sarin' (bad news!), we can simply use the term [sarin]() from ChEBI, and create a logical definition:
+If we need an ontology class to represent 'exposure to sarin' (bad news!), we can simply use the term [sarin](http://purl.obolibrary.org/obo/CHEBI_75701) from ChEBI, and create a logical definition:
 
 `'exposure to sarin' EquivalentTo 'exposure event' and 'has input' some sarin`
+
+We can go ahead and create some other concepts we need for our exposure data:
+
+`'exposure to asbestos' EquivalentTo 'exposure event' and 'has input' some asbestos`
+
+`'exposure to chemical substance' EquivalentTo 'exposure event' and 'has input' some 'chemical substance'`
+
+These definitions again can reference terms provided by ChEBI: [asbestos](http://purl.obolibrary.org/obo/CHEBI_46661) and [chemical substance](http://purl.obolibrary.org/obo/CHEBI_59999)
+
+## Classifying our concepts
+
+Since the three concepts we've created all follow the same logical model, their hierarchical relationship can be logically determined by the relationships of the chemicals they reference. ChEBI asserts this structure for those terms:
+
+```
+'chemical substance'
+         |
+         |
+   --------------
+  |              |
+  |              |
+sarin        asbestos
+```
+
+Based on this, an OWL reasoner can atomically tell us the relationships between our exposure concepts:
+
+```
+        'exposure to chemical substance'
+                       |
+                       |
+           --------------------------
+          |                          |
+          |                          |
+'exposure to sarin'        'exposure to asbestos'
+```
