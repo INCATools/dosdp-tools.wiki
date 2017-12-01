@@ -57,8 +57,8 @@ For our **pattern fillers spreadsheet**, we just need to make a tab-delimited fi
 ```
 defined_class input
 EXPOSO:1      CHEBI:75701
-EXPOSO:1      CHEBI:46661
-EXPOSO:1      CHEBI:59999
+EXPOSO:2      CHEBI:46661
+EXPOSO:3      CHEBI:59999
 ```
 
 The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along.
