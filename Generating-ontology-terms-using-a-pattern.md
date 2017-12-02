@@ -125,4 +125,12 @@ Now we only need one more file before we can run `dosdp-tools`. A file of **pref
 EXPOSO: http://example.org/exposure/
 ```
 
-Here we are specifying how to expand our `EXPOSO` prefix (used in our spreadsheet defined_class column). To expand the others, we'll pass a convenience option to `dosdp-tools`, `--obo-prefixes`, which will activate some predefined prefixes such as `owl:`, and handle any other prefixes using the standard expansion for OBO IDs: `http://purl.obolibrary.org/obo/PREFIX_`. Here's a link to the [prefixes file](). **TODO**
+Here we are specifying how to expand our `EXPOSO` prefix (used in our spreadsheet `defined_class` column). To expand the others, we'll pass a convenience option to `dosdp-tools`, `--obo-prefixes`, which will activate some predefined prefixes such as `owl:`, and handle any other prefixes using the standard expansion for OBO IDs: `http://purl.obolibrary.org/obo/PREFIX_`. Here's a link to the [prefixes file](). **TODO**
+
+Now we're all set to run `dosdp-tools`! If you've downloaded or created all the necessary files, run this command to generate your ontology of exposures (assuming you've added the `dosdp-tools` to your Unix PATH):
+
+```bash
+dosdp-tools generate --obo-prefixes --prefixes=prefixes.yaml --infile=exposure_with_input.tsv --template=exposure_with_input.yaml --ontology=chebi.owl --outfile=exposure_with_input.owl
+```
+
+This will apply the pattern to each line in your spreadsheet, and save the result in an ontology saved at `exposure_with_input.owl`.
