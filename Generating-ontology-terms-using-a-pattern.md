@@ -66,18 +66,28 @@ The columns should be tab-separated—you can download a [correctly formatted fi
 The trickiest part to DOS-DP is creating your **pattern template** (but it's not so hard). Pattern templates are written in [YAML](http://www.yaml.org), a simple file format based on keys and values. The keys are text labels; values can be plain values, another key-value structure, or a list. The DOS-DP schema specifies the keys and values which can be used in a pattern file. We'll use most of the common entries in this example:
 
 ```yaml
+# We can provide a name for this pattern here.
 pattern_name: exposure_with_input
 
-# In 'classes', we define the terms we will use in this pattern. In the OBO community the terms often have numeric IDs, so here we can provide human-readable names we can use further in the pattern. The key is the name to be used; the value is the ID in prefixed form (i.e. a CURIE).
+# In 'classes', we define the terms we will use in this pattern. 
+# In the OBO community the terms often have numeric IDs, so here 
+# we can provide human-readable names we can use further in the pattern.
+# The key is the name to be used; the value is the ID in prefixed form (i.e. a CURIE).
 classes:
   exposure event: ExO:0000002
   Thing: owl:Thing
 
-# Use 'relations' the same way as 'classes', but for the object properties used in the pattern.
+# Use 'relations' the same way as 'classes', 
+# but for the object properties used in the pattern.
 relations:
   has input: RO:0002233
 
-# The 'vars' section defines the various slots that can be filled in for this pattern. We have only one, which we call 'input'. The value is the range, meaning the class of things that are valid values for this pattern. By specifying owl:Thing, we're allowing any class to be provided as a variable filler. You need a column in your spreadsheet for each variable defined here, in addition to the `defined class` column.
+# The 'vars' section defines the various slots that can be 
+# filled in for this pattern. We have only one, which we call 'input'. 
+# The value is the range, meaning the class of things that are valid 
+# values for this pattern. By specifying owl:Thing, we're allowing any 
+# class to be provided as a variable filler. You need a column in your 
+# spreadsheet for each variable defined here, in addition to the `defined class` column.
 vars:
   input: 'Thing'
 
