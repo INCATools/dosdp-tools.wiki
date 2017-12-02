@@ -133,4 +133,4 @@ Now we're all set to run `dosdp-tools`! If you've downloaded or created all the 
 dosdp-tools generate --obo-prefixes --prefixes=prefixes.yaml --infile=exposure_with_input.tsv --template=exposure_with_input.yaml --ontology=chebi.owl --outfile=exposure_with_input.owl
 ```
 
-This will apply the pattern to each line in your spreadsheet, and save the result in an ontology saved at `exposure_with_input.owl`.
+This will apply the pattern to each line in your spreadsheet, and save the result in an ontology saved at `exposure_with_input.owl`. If you take a look at this ontology in a text editor or in Protégé, you'll see that it contains three classes, each with a generated label, text definition, and equivalent class definition. You're done!
