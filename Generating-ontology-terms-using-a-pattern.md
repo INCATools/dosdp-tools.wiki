@@ -61,4 +61,9 @@ EXPOSO:2      CHEBI:46661
 EXPOSO:3      CHEBI:59999
 ```
 
-The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along. For now you will just maintain this file by hand, adding chemicals by looking up their ID in ChEBI, and manually choosing the next ID for your generated classes. In the future this may be simplified using the [DOS-DP table editor](https://github.com/INCATools/table-editor) which is under development.
+The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along. For now you will just maintain this file by hand, adding chemicals by looking up their ID in ChEBI, and manually choosing the next ID for your generated classes. In the future this may be simplified using the [DOS-DP table editor](https://github.com/INCATools/table-editor), which is under development.
+
+The trickiest part to DOS-DP is creating your **pattern template** (but it's not so hard). Pattern templates are written in YAML, a simple file format based on keys and values. The keys are text labels; values can be plain values, another key-value structure, or a list. The DOS-DP schema specifies the keys and values which can be used in a pattern file. We'll use most of the common entries in this example:
+
+```yaml
+```
