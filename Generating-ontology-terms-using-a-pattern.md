@@ -118,3 +118,11 @@ equivalentTo:
 ```
 
 Download the [pattern template file]() **TODO** to follow along.
+
+Now we only need one more file before we can run `dosdp-tools`. A file of **prefix definitions** (also in YAML format) will specify how to expand the CURIEs we used in our spreadsheet and pattern files:
+
+```yaml
+EXPOSO: http://example.org/exposure/
+```
+
+Here we are specifying how to expand our `EXPOSO` prefix (used in our spreadsheet defined_class column). To expand the others, we'll pass a convenience option to `dosdp-tools`, `--obo-prefixes`, which will activate some predefined prefixes such as `owl:`, and handle any other prefixes using the standard expansion for OBO IDs: `http://purl.obolibrary.org/obo/PREFIX_`. Here's a link to the [prefixes file](). **TODO**
