@@ -163,3 +163,5 @@ Our ChEBI extract only has 63 classes. Great! If you want, you can merge the ChE
 ```bash
 robot merge --input exposure_with_input.owl --input chebi_extract.owl --output exposo.owl
 ```
+
+Now you can open `exposo.owl` in Protégé, run the reasoner, and see a correct classification for your exposure concepts! You may notice that your ontology is missing labels for `ExO:0000002` ('exposure event') and `RO:0002233` ('has input'). If you want, you can use ROBOT to extract that information from ExO and RO.
