@@ -135,4 +135,26 @@ dosdp-tools generate --obo-prefixes --prefixes=prefixes.yaml --infile=exposure_w
 
 This will apply the pattern to each line in your spreadsheet, and save the result in an ontology saved at `exposure_with_input.owl` (it should look something [like this](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/exposure_with_input.owl)). If you take a look at this ontology in a text editor or in Protégé, you'll see that it contains three classes, each with a generated label, text definition, and equivalent class definition. You're done!
 
-Well... you're sort of done. But wouldn't it be nice if your exposure ontology included some information about the chemicals you referenced? Without this our reasoner can't classify our exposure concepts. As we said above, we could add an `owl:import` declaration and load all of ChEBI, but your exposure ontology has three classes and ChEBI has over 120,000 classes. Instead, we can use the [ROBOT](https://github.com/ontodev/robot) tool to extract a module of just the relevant axioms from ChEBI. Later, we will also see how to use ROBOT to merge the outputs from multiple DOS-DP patterns into one ontology.
+Well... you're sort of done. But wouldn't it be nice if your exposure ontology included some information about the chemicals you referenced? Without this our reasoner can't classify our exposure concepts. As we said above, we could add an `owl:import` declaration and load all of ChEBI, but your exposure ontology has three classes and ChEBI has over 120,000 classes. Instead, we can use the [ROBOT](https://github.com/ontodev/robot) tool to extract a module of just the relevant axioms from ChEBI. Later, we will also see how to use ROBOT to merge the outputs from multiple DOS-DP patterns into one ontology. You can download ROBOT from [its homepage](https://github.com/ontodev/robot).
+
+## Extracting a module from the source ontology
+ROBOT has a few different methods for extracting a subset from an ontology. We'll use the Syntactic Locality Module Extractor (SLME) to get a set of axioms relevant to the ChEBI terms we've referenced. ROBOT will need a file containing the list of terms. We can use a Unix command to get these out of our spreadsheet file:
+
+```bash
+sed '1d' exposure_with_input.tsv | cut -f 2 >inputs.txt
+```
+
+We'll end up with a simple list:
+
+```
+CHEBI:75701
+CHEBI:46661
+CHEBI:59999
+```
+
+Now we can use ROBOT to extract an SLME bottom module for those terms out of ChEBI:
+
+```bash
+robot extract --method BOT --input chebi.owl --term-file inputs.txt --output chebi_extract.owl
+```
+
