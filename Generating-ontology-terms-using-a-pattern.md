@@ -48,7 +48,7 @@ To support this, we simply need to declare the ChEBI OWL file as an `owl:import`
 
 ## Managing terms with dosdp-tools
 
-Creating terms by hand like we just did works fine, and relying on the reasoner for the classification will save us a lot of trouble and maintain correctness as our ontology grows. But since all the terms use the same logical pattern, it would be nice to keep this in one place; this will help make sure we always follow the pattern correctly when we create new concepts. We really only need to store the list of inputs (e.g. chemicals) in order to create all our exposure concepts. As we will see later, we may also want to manage separate sets of terms that follow other patterns. To do this with `dosdp-tools`, we need three main files: a **pattern template**, a spreadsheet of **pattern fillers**, and a **source ontology**. You will also usually need a file of **prefix definitions** so that the tool knows how to expand your shortened identifiers into IRIs.
+Creating terms by hand like we just did works fine, and relying on the reasoner for the classification will save us a lot of trouble and maintain correctness as our ontology grows. But since all the terms use the same logical pattern, it would be nice to keep this in one place; this will help make sure we always follow the pattern correctly when we create new concepts. We really only need to store the list of inputs (e.g. chemicals) in order to create all our exposure concepts. As we will see later, we may also want to manage separate sets of terms that follow other, different, patterns. To do this with `dosdp-tools`, we need three main files: a **pattern template**, a spreadsheet of **pattern fillers**, and a **source ontology**. You will also usually need a file of **prefix definitions** so that the tool knows how to expand your shortened identifiers into IRIs.
 
 For our chemical exposures, getting the **source ontology** is easy: just download [chebi.owl](http://purl.obolibrary.org/obo/chebi.owl). *Note—it's about 450 MB.*
 
@@ -61,4 +61,4 @@ EXPOSO:2      CHEBI:46661
 EXPOSO:3      CHEBI:59999
 ```
 
-The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along.
+The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along. For now you will just maintain this file by hand, adding chemicals by looking up their ID in ChEBI, and manually choosing the next ID for your generated classes. In the future this may be simplified using the [DOS-DP table editor](https://github.com/INCATools/table-editor) which is under development.
