@@ -168,4 +168,70 @@ Now you can open `exposo.owl` in Protégé, run the reasoner, and see a correct 
 
 ## Working with multiple patterns
 
-*Forthcoming*
+You will often want to generate ontology modules using more than one DOS-DP pattern. For example, you may want to organize environmental exposures by an additional axis of classification, such as exposure to substances with various biological roles, based on information provided by ChEBI. This requires a slightly different logical expression, so we'll make a new pattern:
+
+```yaml
+pattern_name: exposure_with_input_with_role
+
+classes:
+  exposure event: ExO:0000002
+  Thing: owl:Thing
+
+relations:
+  has input: RO:0002233
+  has role: RO:0000087
+
+vars:
+  input: 'Thing'
+
+name:
+  text: "exposure to %s"
+  vars:
+    - input
+
+def:
+  text: "A exposure event involving the interaction of an exposure receptor to a substance with %s role. Exposure may be through a variety of means, including through the air or surrounding medium, or through ingestion."
+  vars:
+    - input
+
+equivalentTo: 
+  text: "'exposure event' and 'has input' some ('has role' some %s)"
+  vars:
+    - input
+``` 
+
+Let's create an input file for this pattern, with a single filler, [neurotoxin](http://purl.obolibrary.org/obo/CHEBI_50910):
+
+```
+defined_class	input
+EXPOSO:4	CHEBI:50910
+```
+
+Now we can run `dosdp-tools` for this pattern:
+
+```bash
+dosdp-tools generate --obo-prefixes --prefixes=prefixes.yaml --infile=exposure_with_input_with_role.tsv --template=exposure_with_input_with_role.yaml --ontology=chebi.owl --outfile=exposure_with_input_with_role.owl
+```
+
+We can re-run our ChEBI module extractor, first appending the terms used for this pattern to the ones we used for the first pattern:
+
+```bash
+sed '1d' exposure_with_input_with_role.tsv | cut -f 2 >>inputs.txt
+```
+
+And then run `robot extract` exactly as before:
+
+```bash
+robot extract --method BOT --input chebi.owl --term-file inputs.txt --output chebi_extract.owl
+```
+
+Now we just want to merge both of our generated modules, along with our ChEBI extract:
+
+```bash
+robot merge --input exposure_with_input.owl --input exposure_with_input_with_role.owl --input chebi_extract.owl --output exposo.owl
+```
+
+If you open the new `exposo.owl` in Protégé and run the reasoner, you'll now see 'exposure to sarin' classified under both 'exposure to chemical substance' and also 'exposure to neurotoxin'.
+
+## Conclusion
+By using `dosdp-tools` and `robot` together, you can effectively develop ontologies which compose parts of ontologies from multiple domains using standard patterns. You will probably want to orchestrate the types of commands used in this tutorial within a Makefile, so that you can automate this process for easy repeatability.
