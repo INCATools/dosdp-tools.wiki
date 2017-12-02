@@ -91,16 +91,26 @@ relations:
 vars:
   input: 'Thing'
 
+# We can provide a template for an `rdfs:label` value to generate 
+# for our new term. dosdp-tools will search the source ontology 
+# to find the label for the filler term, and fill it into the 
+# name template in place of the %s.
 name:
   text: "exposure to %s"
   vars:
     - input
 
+# This works the same as label generation, but instead creates
+# a definition annotation.
 def:
   text: "A exposure event involving the interaction of an exposure receptor to %s. Exposure may be through a variety of means, including through the air or surrounding medium, or through ingestion."
   vars:
     - input
 
+# Here we can generate a logical axiom for our new concept. Create an 
+# expression using OWL Manchester syntax. The expression can use any
+# of the terms defined at the beginning of the pattern. A reference 
+# to the variable value will be inserted in place of the %s.
 equivalentTo: 
   text: "'exposure event' and 'has input' some %s"
   vars:
