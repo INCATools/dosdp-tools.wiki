@@ -158,3 +158,8 @@ Now we can use ROBOT to extract an SLME bottom module for those terms out of ChE
 robot extract --method BOT --input chebi.owl --term-file inputs.txt --output chebi_extract.owl
 ```
 
+Our ChEBI extract only has 63 classes. Great! If you want, you can merge the ChEBI extract into your exposure ontology before releasing it to the public:
+
+```bash
+robot merge --input exposure_with_input.owl --input chebi_extract.owl --output exposo.owl
+```
