@@ -168,7 +168,7 @@ Now you can open `exposo.owl` in Protégé, run the reasoner, and see a correct 
 
 ## Working with multiple patterns
 
-You will often want to generate ontology modules using more than one DOS-DP pattern. For example, you may want to organize environmental exposures by an additional axis of classification, such as exposure to substances with various biological roles, based on information provided by ChEBI. This requires a slightly different logical expression, so we'll make a new pattern:
+You will often want to generate ontology modules using more than one DOS-DP pattern. For example, you may want to organize environmental exposures by an additional axis of classification, such as exposure to substances with various biological roles, based on information provided by ChEBI. This requires a slightly different logical expression, so we'll make a [new pattern](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/exposure_with_input_with_role.yaml):
 
 ```yaml
 pattern_name: exposure_with_input_with_role
@@ -200,7 +200,7 @@ equivalentTo:
     - input
 ``` 
 
-Let's create an input file for this pattern, with a single filler, [neurotoxin](http://purl.obolibrary.org/obo/CHEBI_50910):
+Let's create an [input file](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/exposure_with_input_with_role.tsv) for this pattern, with a single filler, [neurotoxin](http://purl.obolibrary.org/obo/CHEBI_50910):
 
 ```
 defined_class	input
