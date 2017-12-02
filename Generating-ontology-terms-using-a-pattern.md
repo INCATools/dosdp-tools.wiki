@@ -61,7 +61,7 @@ EXPOSO:2      CHEBI:46661
 EXPOSO:3      CHEBI:59999
 ```
 
-The columns should be tab-separated—you can download a [correctly formatted file]() **TODO** to follow along. For now you will just maintain this file by hand, adding chemicals by looking up their ID in ChEBI, and manually choosing the next ID for your generated classes. In the future this may be simplified using the [DOS-DP table editor](https://github.com/INCATools/table-editor), which is under development.
+The columns should be tab-separated—you can download a [correctly formatted file](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/exposure_with_input.tsv) to follow along. For now you will just maintain this file by hand, adding chemicals by looking up their ID in ChEBI, and manually choosing the next ID for your generated classes. In the future this may be simplified using the [DOS-DP table editor](https://github.com/INCATools/table-editor), which is under development.
 
 The trickiest part to DOS-DP is creating your **pattern template** (but it's not so hard). Pattern templates are written in [YAML](http://www.yaml.org), a simple file format based on keys and values. The keys are text labels; values can be plain values, another key-value structure, or a list. The DOS-DP schema specifies the keys and values which can be used in a pattern file. We'll use most of the common entries in this example. Read the comments (lines starting with #) for explanation of the various fields:
 
@@ -117,7 +117,7 @@ equivalentTo:
     - input
 ```
 
-Download the [pattern template file]() **TODO** to follow along.
+Download the [pattern template file](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/exposure_with_input.yaml) to follow along.
 
 Now we only need one more file before we can run `dosdp-tools`. A file of **prefix definitions** (also in YAML format) will specify how to expand the CURIEs we used in our spreadsheet and pattern files:
 
@@ -125,7 +125,7 @@ Now we only need one more file before we can run `dosdp-tools`. A file of **pref
 EXPOSO: http://example.org/exposure/
 ```
 
-Here we are specifying how to expand our `EXPOSO` prefix (used in our spreadsheet `defined_class` column). To expand the others, we'll pass a convenience option to `dosdp-tools`, `--obo-prefixes`, which will activate some predefined prefixes such as `owl:`, and handle any other prefixes using the standard expansion for OBO IDs: `http://purl.obolibrary.org/obo/PREFIX_`. Here's a link to the [prefixes file](). **TODO**
+Here we are specifying how to expand our `EXPOSO` prefix (used in our spreadsheet `defined_class` column). To expand the others, we'll pass a convenience option to `dosdp-tools`, `--obo-prefixes`, which will activate some predefined prefixes such as `owl:`, and handle any other prefixes using the standard expansion for OBO IDs: `http://purl.obolibrary.org/obo/PREFIX_`. Here's a link to the [prefixes file](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/prefixes.yaml).
 
 Now we're all set to run `dosdp-tools`! If you've downloaded or created all the necessary files, run this command to generate your ontology of exposures (assuming you've added the `dosdp-tools` to your Unix PATH):
 
@@ -133,6 +133,6 @@ Now we're all set to run `dosdp-tools`! If you've downloaded or created all the 
 dosdp-tools generate --obo-prefixes --prefixes=prefixes.yaml --infile=exposure_with_input.tsv --template=exposure_with_input.yaml --ontology=chebi.owl --outfile=exposure_with_input.owl
 ```
 
-This will apply the pattern to each line in your spreadsheet, and save the result in an ontology saved at `exposure_with_input.owl`. If you take a look at this ontology in a text editor or in Protégé, you'll see that it contains three classes, each with a generated label, text definition, and equivalent class definition. You're done!
+This will apply the pattern to each line in your spreadsheet, and save the result in an ontology saved at `exposure_with_input.owl` (it should look something [like this](https://raw.githubusercontent.com/INCATools/dosdp-tools/master/src/test/resources/tutorial/exposure_with_input.owl)). If you take a look at this ontology in a text editor or in Protégé, you'll see that it contains three classes, each with a generated label, text definition, and equivalent class definition. You're done!
 
 Well... you're sort of done. But wouldn't it be nice if your exposure ontology included some information about the chemicals you referenced? Without this our reasoner can't classify our exposure concepts. As we said above, we could add an `owl:import` declaration and load all of ChEBI, but your exposure ontology has three classes and ChEBI has over 120,000 classes. Instead, we can use the [ROBOT](https://github.com/ontodev/robot) tool to extract a module of just the relevant axioms from ChEBI. Later, we will also see how to use ROBOT to merge the outputs from multiple DOS-DP templates into one ontology.
